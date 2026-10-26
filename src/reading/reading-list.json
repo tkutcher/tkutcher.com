@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "books": [
     {
-      "slug": "history-of-money-david-mcwilliams",
-      "title": "History of Money",
-      "author": "David McWilliams",
+      "slug": "the-yoga-sutras-of-patanjali-sri-swami-satchidananda",
+      "title": "The Yoga Sutras of Patanjali",
+      "author": "Sri Swami Satchidananda",
       "status": "currently-reading",
-      "coverUrl": "../assets/reading/covers/history-of-money-david-mcwilliams.webp",
+      "coverUrl": "",
       "openLibraryUrl": ""
     },
     {
@@ -58,6 +58,14 @@
       "openLibraryUrl": ""
     },
     {
+      "slug": "history-of-money-david-mcwilliams",
+      "title": "History of Money",
+      "author": "David McWilliams",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/history-of-money-david-mcwilliams.webp",
+      "openLibraryUrl": ""
+    },
+    {
       "slug": "inner-excellence-jim-murphy",
       "title": "Inner Excellence",
       "author": "Jim Murphy",
@@ -79,7 +87,7 @@
       "author": "Malcolm Gladwell",
       "status": "read",
       "coverUrl": "../assets/reading/covers/outliers-malcolm-gladwell.webp",
-      "openLibraryUrl": "https://openlibrary.org/works/OL5749847W"
+      "openLibraryUrl": ""
     },
     {
       "slug": "sapiens-yuval-noah-harari",
