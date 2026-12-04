@@ -3947,3 +3947,39 @@ a.company-card__media:focus-visible {
     transition: none;
   }
 }
+
+/* ---------- athletics: role link + sports list ---------- */
+
+.athletics-part__copy > p {
+  margin-top: 1rem;
+}
+
+.athletics-role {
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 0.3rem;
+}
+
+.athletics-role:hover,
+.athletics-role:focus-visible {
+  text-decoration-color: var(--color-accent);
+}
+
+.athletics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.athletics-list li {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--brand-radius-pill);
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}

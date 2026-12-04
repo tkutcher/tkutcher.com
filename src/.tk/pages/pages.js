@@ -7,7 +7,6 @@
   // Public pages. Add new ones here when they ship.
   const PAGES = [
     "",
-    "coaching/",
     "sports/",
     "design/",
     "reading/",
