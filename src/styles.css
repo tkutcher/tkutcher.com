@@ -3988,7 +3988,7 @@ a.company-card__media:focus-visible {
 .site-nav a[aria-label="Home"] {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .nav-home {
@@ -4006,4 +4006,21 @@ a.company-card__media:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .nav-home { transition: none; }
   .site-nav a[aria-label="Home"]:hover .nav-home { transform: none; }
+}
+
+/* sports: featured career highlights */
+.sports-video-card--feature {
+  max-width: 48rem;
+  margin-bottom: 0.8rem;
+}
+
+/* home: four sports teasers sit 2 x 2 */
+.athletics-thumbs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 34rem) {
+  .athletics-thumbs {
+    grid-template-columns: 1fr;
+  }
 }
