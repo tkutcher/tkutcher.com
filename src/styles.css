@@ -4103,3 +4103,152 @@ a.company-card__media:focus-visible {
     transition: opacity 200ms ease;
   }
 }
+
+/* golf: handicap badge + TheGrint-style record shields */
+.golf-records {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+
+.golf-hcp {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-right: clamp(0.5rem, 2vw, 1.75rem);
+  border-right: 1px solid var(--color-line);
+}
+
+.golf-hcp__label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.golf-hcp__label small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
+
+.golf-hcp__label strong {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.grint-shields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grint-shield {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.grint-shield__badge {
+  --rim: #e9b824;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  aspect-ratio: 64 / 72;
+  transition: transform 180ms ease;
+}
+
+.grint-shield__badge--lg {
+  width: 5rem;
+  filter: drop-shadow(0 0 1.1rem rgba(233, 184, 36, 0.22));
+}
+
+.grint-shield__badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0.35rem 0.6rem rgba(0, 0, 0, 0.35));
+}
+
+
+.grint-shield--silver .grint-shield__badge { --rim: #b9c0c8; }
+.grint-shield--pink .grint-shield__badge { --rim: #e8357f; }
+.grint-shield--bronze .grint-shield__badge { --rim: #9a5426; }
+
+.grint-shield__value {
+  position: relative;
+  margin-top: -0.35rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.grint-shield__badge--lg .grint-shield__value {
+  font-size: 1.6rem;
+}
+
+.grint-shield:hover .grint-shield__badge,
+.golf-hcp:hover .grint-shield__badge {
+  transform: translateY(-2px) rotate(-3deg);
+}
+
+.grint-shield__label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 34rem) {
+  .grint-shields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .golf-records {
+    grid-template-columns: 1fr;
+  }
+
+  .golf-hcp {
+    padding: 0 0 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grint-shield__badge { transition: none; }
+  .grint-shield:hover .grint-shield__badge,
+  .golf-hcp:hover .grint-shield__badge { transform: none; }
+}
+
+/* running: finish time beside pace */
+.race-card__label .race-card__pace {
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.race-card__label .race-card__time {
+  text-transform: none;
+}
