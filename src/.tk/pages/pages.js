@@ -15,6 +15,7 @@
     "work/wedding/",
   ];
   const DESC_MAX = 160;
+  const SITEMAP = new Set();
 
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -45,13 +46,18 @@
       canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "",
       noindex: /noindex/i.test(meta(doc, 'meta[name="robots"]')),
       todos: doc.querySelectorAll("[data-todo]").length,
+      keywords: meta(doc, 'meta[name="keywords"]'),
+      inSitemap: SITEMAP.has(new URL(path, "https://tkutcher.com/").href),
     };
     if (info.ogImage) {
       const img = new URL(info.ogImage, url);
-      info.ogImageUrl = img.href;
+      const here = img.origin === "https://tkutcher.com" ? new URL(img.pathname, location.origin) : img;
+      info.ogImageUrl = here.href;
       info.ogImageAbsolute = /^https?:/i.test(info.ogImage);
       try {
-        const r = await fetch(img, { method: "HEAD", cache: "no-store" });
+        // Absolute links point at production; check the same path on this host.
+        if (here.origin !== location.origin) throw new Error("cross-origin");
+        const r = await fetch(here, { method: "HEAD", cache: "no-store" });
         info.ogImageOk = r.ok;
       } catch {
         info.ogImageOk = img.origin !== location.origin ? null : false;
@@ -73,6 +79,8 @@
     else out.push(["og:image", "ok"]);
     if (!p.ogTitle) out.push(["no og:title", "warn"]);
     if (!p.canonical) out.push(["no canonical", "info"]);
+    if (!p.keywords) out.push(["no keywords", "info"]);
+    out.push(p.inSitemap ? ["in sitemap", "ok"] : ["not in sitemap", p.noindex ? "info" : "warn"]);
     if (p.noindex) out.push(["noindex", "warn"]);
     if (p.todos) out.push([`${p.todos} pending copy`, "bad"]);
     return out;
@@ -96,7 +104,15 @@
       list);
   }
 
-  Promise.all(PAGES.map((p) => inspect(p).catch((e) => ({ path: p, url: new URL(p, ROOT), error: e.message }))))
+  fetch(new URL("sitemap.xml", ROOT), { cache: "no-store" })
+    .then((r) => (r.ok ? r.text() : ""))
+    .then((xml) => {
+      for (const loc of new DOMParser().parseFromString(xml, "application/xml").querySelectorAll("loc")) {
+        SITEMAP.add(loc.textContent.trim());
+      }
+    })
+    .catch(() => {})
+    .then(() => Promise.all(PAGES.map((p) => inspect(p).catch((e) => ({ path: p, url: new URL(p, ROOT), error: e.message }))))
     .then((pages) => {
       const all = pages.map((p) => [p, checks(p)]);
       const bad = all.filter(([, c]) => c.some(([, t]) => t === "bad")).length;
@@ -109,5 +125,5 @@
         stat(bad, "with errors"),
       );
       document.getElementById("pg-cards").append(...pages.map(card));
-    });
+    }));
 })();
