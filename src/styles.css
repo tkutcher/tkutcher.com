@@ -4024,3 +4024,82 @@ a.company-card__media:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* wedding: table numbers flip through 1-10 */
+.table-flip {
+  width: min(100%, 30rem);
+  margin: 0 auto;
+}
+
+.table-flip__stage {
+  position: relative;
+  aspect-ratio: 600 / 927;
+  perspective: 1600px;
+}
+
+.table-flip__card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.6rem;
+  background: #fbfaf7;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: rotateY(80deg);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: opacity 260ms ease, transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.table-flip__card.is-leaving {
+  opacity: 0;
+  transform: rotateY(-80deg);
+  transform-origin: right center;
+}
+
+.table-flip__card.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.table-flip__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.table-flip__btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.table-flip__btn:hover,
+.table-flip__btn:focus-visible {
+  border-color: var(--color-line-strong);
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-flip__card,
+  .table-flip__card.is-leaving {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+}

@@ -263,3 +263,35 @@ document.querySelectorAll("[data-sports-carousel]").forEach((carousel) => {
   window.addEventListener("resize", updateControls);
   updateControls();
 });
+
+// Wedding table numbers: flip through 1-10 (auto while on screen, pauses on hover/focus).
+document.querySelectorAll("[data-table-flip]").forEach((fig) => {
+  const cards = [...fig.querySelectorAll(".table-flip__card")];
+  const label = fig.querySelector("[data-flip-index]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0;
+  let timer = null;
+  let visible = false;
+  let held = false;
+  const show = (next) => {
+    const prev = cards[i];
+    i = (next + cards.length) % cards.length;
+    if (prev === cards[i]) return;
+    prev.classList.remove("is-active");
+    prev.classList.add("is-leaving");
+    setTimeout(() => prev.classList.remove("is-leaving"), 560);
+    cards[i].classList.add("is-active");
+    label.textContent = String(i + 1).padStart(2, "0");
+  };
+  const tick = () => {
+    clearInterval(timer);
+    timer = !still && visible && !held ? setInterval(() => show(i + 1), 2400) : null;
+  };
+  fig.querySelectorAll("[data-flip]").forEach((b) =>
+    b.addEventListener("click", () => { show(i + Number(b.dataset.flip)); tick(); }));
+  fig.addEventListener("mouseenter", () => { held = true; tick(); });
+  fig.addEventListener("mouseleave", () => { held = false; tick(); });
+  fig.addEventListener("focusin", () => { held = true; tick(); });
+  fig.addEventListener("focusout", () => { held = false; tick(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; tick(); }, { threshold: 0.4 }).observe(fig);
+});
