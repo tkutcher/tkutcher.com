@@ -3326,93 +3326,149 @@ p.todo-copy[data-todo] {
   gap: 1rem;
 }
 
-/* The square logo is the card's anchor: a full-height brand panel. */
+/* Square logo is the hero of each card: a brand panel on top, a brief caption below. */
+.company-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .company-card {
   --company-accent: var(--color-primary);
-  --company-tile: var(--color-surface-strong);
-  --tile-size: clamp(9rem, 14vw, 12rem);
   position: relative;
   min-width: 0;
-  min-height: var(--tile-size);
-  display: grid;
-  grid-template-columns: var(--tile-size) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: 0.75rem;
-  background:
-    radial-gradient(120% 90% at 0% 50%, color-mix(in srgb, var(--company-accent) 14%, transparent), transparent 60%),
-    var(--color-surface);
+  background: var(--color-surface);
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .company-card:hover,
 .company-card:focus-within {
   border-color: color-mix(in srgb, var(--company-accent) 55%, var(--color-line));
-  box-shadow: 0 1.25rem 3rem color-mix(in srgb, var(--company-accent) 18%, transparent);
-  transform: translateY(-2px);
+  box-shadow: 0 1.25rem 3rem color-mix(in srgb, var(--company-accent) 20%, transparent);
+  transform: translateY(-3px);
 }
 
-.company-card--dicorp { --company-accent: #74919e; --company-tile: #2c445f; }
-.company-card--di { --company-accent: #2f7eb7; --company-tile: #cfe3f1; }
-.company-card--anvilor { --company-accent: #6720f2; --company-tile: #6720f2; }
-.company-card--t4c { --company-accent: #1abdfb; --company-tile: #111111; }
-
-.company-card__tile {
+.company-card__media {
   position: relative;
-  width: 100%;
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  align-self: stretch;
   overflow: hidden;
-  background: var(--company-tile);
+  isolation: isolate;
+  border-bottom: 1px solid var(--color-line);
 }
 
-/* soft light falloff so each brand square reads as an object, not a fill */
-.company-card__tile::after {
-  content: "";
+/* oversized, cropped echo of the mark — each brand's own shape as texture */
+.company-card__ghost {
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(90% 70% at 30% 20%, rgba(255, 255, 255, 0.14), transparent 60%),
-    linear-gradient(to left, rgba(0, 0, 0, 0.18), transparent 35%);
+  z-index: -1;
+  right: -28%;
+  bottom: -30%;
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+  opacity: 0.1;
+  transform: rotate(-8deg);
+  transition: transform 400ms ease, opacity 400ms ease;
   pointer-events: none;
 }
 
-.company-card--t4c .company-card__tile {
-  background: radial-gradient(80% 80% at 50% 45%, #1d1f22, #0b0b0b);
-}
-
-.company-card__tile img {
-  position: relative;
-  z-index: 1;
-  width: calc(var(--tile-size) * 0.56);
-  height: calc(var(--tile-size) * 0.56);
+.company-card__mark {
+  width: 46%;
+  height: 46%;
   object-fit: contain;
-  transition: transform 220ms ease;
+  filter: drop-shadow(0 0.9rem 1.4rem rgba(0, 0, 0, 0.28));
+  transition: transform 260ms ease;
 }
 
-.company-card--di .company-card__tile img {
-  width: calc(var(--tile-size) * 0.66);
-  height: calc(var(--tile-size) * 0.66);
+.company-card:hover .company-card__mark,
+.company-card:focus-within .company-card__mark {
+  transform: translateY(-3px) scale(1.04);
 }
 
-.company-card:hover .company-card__tile img,
-.company-card:focus-within .company-card__tile img {
-  transform: scale(1.05);
+.company-card:hover .company-card__ghost,
+.company-card:focus-within .company-card__ghost {
+  opacity: 0.14;
+  transform: rotate(-4deg) scale(1.04);
 }
 
-a.company-card__tile:focus-visible {
+a.company-card__media:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -4px;
 }
 
-.company-card__body {
+.company-card--dicorp {
+  --company-accent: #74919e;
+}
+
+.company-card--dicorp .company-card__media {
+  background:
+    radial-gradient(70% 60% at 50% 42%, rgba(116, 145, 158, 0.35), transparent 70%),
+    linear-gradient(160deg, #34506f 0%, #22364c 55%, #16212f 100%);
+}
+
+.company-card--di {
+  --company-accent: #2f7eb7;
+}
+
+.company-card--di .company-card__media {
+  background:
+    radial-gradient(65% 55% at 50% 40%, #ffffff 0%, transparent 70%),
+    linear-gradient(165deg, #eef5fa 0%, #cfe3f1 55%, #9fc3de 100%);
+}
+
+.company-card--di .company-card__ghost {
+  opacity: 0.12;
+  filter: grayscale(1);
+}
+
+.company-card--di .company-card__mark {
+  width: 56%;
+  height: 56%;
+  filter: drop-shadow(0 1rem 1.2rem rgba(20, 54, 78, 0.28));
+}
+
+.company-card--anvilor {
+  --company-accent: #6720f2;
+}
+
+.company-card--anvilor .company-card__media {
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(160, 120, 255, 0.45), transparent 70%),
+    linear-gradient(160deg, #7a3bff 0%, #5a17df 50%, #2f0b80 100%);
+}
+
+.company-card--anvilor .company-card__ghost {
+  opacity: 0.12;
+}
+
+.company-card--t4c {
+  --company-accent: #1abdfb;
+}
+
+.company-card--t4c .company-card__media {
+  background:
+    radial-gradient(38% 34% at 28% 30%, rgba(0, 220, 43, 0.28), transparent 70%),
+    radial-gradient(40% 36% at 74% 46%, rgba(26, 189, 251, 0.3), transparent 70%),
+    radial-gradient(36% 34% at 46% 78%, rgba(255, 224, 31, 0.22), transparent 70%),
+    #0d0e10;
+}
+
+.company-card--t4c .company-card__ghost {
+  opacity: 0.08;
+}
+
+.company-card__caption {
   min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.9rem;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 1.15rem;
 }
 
 .company-card__name {
@@ -3423,22 +3479,23 @@ a.company-card__tile:focus-visible {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(100%, 12rem);
-  max-height: 1.35rem;
+  max-width: min(100%, 9.5rem);
+  max-height: 1.05rem;
 }
 
 .company-card--t4c .company-card__name img {
-  max-height: 2rem;
+  max-height: 1.55rem;
 }
 
 .company-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
+  gap: 0.15rem 0.6rem;
   color: var(--color-ink-subtle);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   letter-spacing: 0.04em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
@@ -3447,43 +3504,49 @@ a.company-card__tile:focus-visible {
   color: var(--company-accent);
 }
 
-.company-card__body > p:not(.todo-copy) {
+.company-card__caption > p:not(.todo-copy) {
   color: var(--color-ink-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.84rem;
+  line-height: 1.55;
 }
 
-.company-card__body p.todo-copy[data-todo] {
+.company-card__caption p.todo-copy[data-todo] {
   margin: 0;
 }
 
 .company-card__link {
   margin-top: auto;
-  padding-top: 0.25rem;
+  padding-top: 0.2rem;
   color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   text-decoration-color: color-mix(in srgb, var(--company-accent) 70%, transparent);
   text-underline-offset: 0.3rem;
 }
 
-@media (max-width: 62rem) {
+@media (max-width: 75rem) {
   .company-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .company-card__mark {
+    width: 34%;
+    height: 34%;
+  }
+
+  .company-card--di .company-card__mark {
+    width: 42%;
+    height: 42%;
   }
 }
 
-@media (max-width: 30rem) {
-  .company-card {
+@media (max-width: 34rem) {
+  .company-grid {
     grid-template-columns: 1fr;
-  }
-
-  .company-card {
-    --tile-size: 9rem;
-  }
-
-  .company-card__tile {
-    height: 10rem;
   }
 }
 
@@ -3633,17 +3696,89 @@ a.company-card__tile:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .company-card,
-  .company-card__tile img,
+  .company-card__mark,
+  .company-card__ghost,
   .site-thumb {
     transition: none;
   }
 
   .company-card:hover,
   .company-card:focus-within,
-  .company-card:hover .company-card__tile img,
-  .company-card:focus-within .company-card__tile img,
+  .company-card:hover .company-card__mark,
+  .company-card:focus-within .company-card__mark,
+  .company-card:hover .company-card__ghost,
+  .company-card:focus-within .company-card__ghost,
   .site-thumb:hover,
   .site-thumb:focus-visible {
     transform: none;
+  }
+}
+
+/* ---------- hero: tagline + topics ---------- */
+
+.icon-hero__copy .icon-hero__tagline {
+  max-width: 22ch;
+  margin-top: 1.1rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+.icon-hero__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+
+.icon-hero__topics li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.icon-hero__topics li + li::before {
+  content: "";
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0.7;
+  margin-left: -0.5rem;
+  margin-right: -0.4rem;
+}
+
+.icon-hero__topics a {
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.icon-hero__topics a:hover,
+.icon-hero__topics a:focus-visible {
+  color: var(--color-ink);
+}
+
+@media (max-width: 48rem) {
+  .icon-hero__copy .icon-hero__tagline {
+    margin-inline: auto;
+  }
+
+  .icon-hero__topics {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .icon-hero__topics li + li::before {
+    display: none;
   }
 }
