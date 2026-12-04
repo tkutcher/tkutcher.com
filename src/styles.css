@@ -4240,15 +4240,11 @@ a.company-card__media:focus-visible {
   .golf-hcp:hover .grint-shield__badge { transform: none; }
 }
 
-/* running: finish time beside pace */
-.race-card__label .race-card__pace {
-  color: var(--color-ink-muted);
-  font-size: 0.85rem;
-  font-style: normal;
-  letter-spacing: -0.02em;
-  text-transform: none;
-}
-
+/* running: pace leads, finish time secondary */
 .race-card__label .race-card__time {
+  color: var(--color-ink-subtle);
+  font-size: 0.8rem;
+  font-style: normal;
+  letter-spacing: -0.01em;
   text-transform: none;
 }
