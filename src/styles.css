@@ -3848,3 +3848,102 @@ a.company-card__media:focus-visible {
     display: none;
   }
 }
+
+/* ---------- doodles / art ---------- */
+
+.art-section {
+  width: min(calc(100% - 2rem), var(--site-width));
+  margin: 0 auto;
+  padding: var(--section-space) 0;
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: 1.5rem;
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 54rem;
+  margin-left: auto;
+}
+
+.art-piece {
+  min-width: 0;
+}
+
+/* paper on a dark wall: off-white mat, soft shadow, slight rest tilt */
+.art-piece__frame {
+  display: block;
+  padding: 0.6rem;
+  border-radius: 0.25rem;
+  background: #f6f4ef;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1.25rem 2.5rem rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 360ms ease;
+}
+
+.art-piece:nth-child(1) { --tilt: -1.2deg; }
+.art-piece:nth-child(2) { --tilt: 0.8deg; }
+.art-piece:nth-child(3) { --tilt: -0.6deg; }
+
+.art-piece__frame:hover,
+.art-piece__frame:focus-visible {
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1.75rem 3.25rem rgba(0, 0, 0, 0.55);
+}
+
+.art-piece__frame:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.art-piece__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  display: block;
+  object-fit: cover;
+}
+
+.art-piece figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.art-piece figcaption time {
+  color: var(--color-ink-subtle);
+}
+
+@media (max-width: 48rem) {
+  .art-grid {
+    gap: 0.75rem;
+  }
+
+  .art-piece__frame {
+    padding: 0.35rem;
+  }
+
+  .art-piece figcaption {
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.6rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-piece__frame {
+    transition: none;
+  }
+}
