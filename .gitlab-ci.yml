@@ -6,6 +6,8 @@ deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli:azurelinux3.0
   script:
+    # cache-bust CSS/JS; the az image may only ship its bundled Python
+    - PY=$(command -v python3 || ls /usr/lib64/az/bin/python3 2>/dev/null) && "$PY" scripts/stamp-assets.py src
     - ./scripts/az-storage-replace-dir.sh -n tkutchercomdevwa01 -k "$AZURE_STORAGE_ACCOUNT_KEY" -s src -d "" -C "no-cache"
   only:
     - main
