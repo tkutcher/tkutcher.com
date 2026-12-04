@@ -3544,11 +3544,21 @@ a.company-card__media:focus-visible {
   max-height: 1.05rem;
 }
 
-.company-card__name--text {
-  line-height: 1.2;
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.company-card__name--full img {
+  max-width: min(100%, 10rem);
+  max-height: 1.9rem;
+}
+
+/* DI's 3D mark has a black face, so its full logo sits on a light plate */
+.company-card__name--plate {
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(165deg, #f4f9fc, #dcebf5);
+}
+
+.company-card__name--plate img {
+  max-width: min(100%, 10rem);
+  max-height: 1.45rem;
 }
 
 .company-card__meta {
