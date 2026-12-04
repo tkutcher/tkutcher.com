@@ -3983,3 +3983,27 @@ a.company-card__media:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.7rem;
 }
+
+/* home icon beside the root "/" */
+.site-nav a[aria-label="Home"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-home {
+  flex: none;
+  color: var(--color-ink-muted);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.site-nav a[aria-label="Home"]:hover .nav-home,
+.site-nav a[aria-label="Home"]:focus-visible .nav-home {
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-home { transition: none; }
+  .site-nav a[aria-label="Home"]:hover .nav-home { transform: none; }
+}

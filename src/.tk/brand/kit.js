@@ -552,7 +552,7 @@
       buildAccents(ACCENT_FALLBACK, false);
       return;
     }
-    fetch("../../styles.css").then(function (response) {
+    fetch("/styles.css").then(function (response) {
       if (!response.ok) { throw new Error("styles.css " + response.status); }
       return response.text();
     }).then(function (css) {

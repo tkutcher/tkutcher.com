@@ -3,7 +3,7 @@
  * Reads the same JSON the public page renders; writes nothing.
  */
 (() => {
-  const SRC = "../../reading/reading-list.json";
+  const SRC = "/reading/reading-list.json";
   const LABEL = {
     "currently-reading": ["reading", "info"],
     read: ["read", "ok"],

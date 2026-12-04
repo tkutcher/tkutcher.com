@@ -3,7 +3,7 @@
  * Same-origin fetches only; nothing is sent anywhere else.
  */
 (() => {
-  const ROOT = new URL("../../", location.href);
+  const ROOT = new URL("/", location.href);
   // Public pages. Add new ones here when they ship.
   const PAGES = [
     "",
