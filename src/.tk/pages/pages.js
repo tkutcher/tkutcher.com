@@ -7,6 +7,7 @@
   // Public pages. Add new ones here when they ship.
   const PAGES = [
     "",
+    "coaching/",
     "reading/",
     "sports/",
     "work/jc-volleyball/",
@@ -43,6 +44,7 @@
       twitterCard: meta(doc, 'meta[name="twitter:card"]'),
       canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "",
       noindex: /noindex/i.test(meta(doc, 'meta[name="robots"]')),
+      todos: doc.querySelectorAll("[data-todo]").length,
     };
     if (info.ogImage) {
       const img = new URL(info.ogImage, url);
@@ -72,6 +74,7 @@
     if (!p.ogTitle) out.push(["no og:title", "warn"]);
     if (!p.canonical) out.push(["no canonical", "info"]);
     if (p.noindex) out.push(["noindex", "warn"]);
+    if (p.todos) out.push([`${p.todos} pending copy`, "bad"]);
     return out;
   }
 
