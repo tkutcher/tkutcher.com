@@ -17,7 +17,7 @@ set -e
 
 usage() {
   cat <<'EOF'
-Usage: az-storage-replace-dir -n <account> -s <src-dir> [-k <key>] [-d <dest-dir>] [-c <container>]
+Usage: az-storage-replace-dir -n <account> -s <src-dir> [-k <key>] [-d <dest-dir>] [-c <container>] [-C <cache-control>]
 
 Replace the blobs under a destination prefix in an Azure Storage container with
 the contents of a local directory (delete-then-upload).
@@ -36,6 +36,9 @@ Optional:
                    whole container).
   -c <container>   Target blob container. Defaults to '$web' (the static-website
                    container).
+  -C <value>       Cache-Control header set on every uploaded blob, e.g.
+                   'no-cache' so browsers revalidate (ETag) instead of reusing
+                   a stale stylesheet after a deploy. Unset: no header.
   -h               Show this help and exit.
 
 Examples:
@@ -53,14 +56,16 @@ EOF
 ACCESS_KEY=""
 DEST_DIR=""
 CONTAINER="\$web"
+CACHE_CONTROL=""
 
-while getopts "n:k:s:d:c:h" opt; do
+while getopts "n:k:s:d:c:C:h" opt; do
   case $opt in
     n) ACCOUNT_NAME=${OPTARG} ;;            # required - storage account name
     k) ACCESS_KEY=${OPTARG} ;;              # optional - access key (else login auth)
     s) SRC_DIR=${OPTARG} ;;                 # required - local directory to upload
     d) DEST_DIR=${OPTARG%/} ;;              # optional - dest prefix (trailing / trimmed)
     c) CONTAINER=${OPTARG} ;;               # optional - container (default: $web)
+    C) CACHE_CONTROL=${OPTARG} ;;           # optional - Cache-Control for uploads
     h) usage; exit 0 ;;
     *) usage >&2; exit 1 ;;                 # unknown option / missing value
   esac
@@ -78,6 +83,11 @@ if [ -n "$ACCESS_KEY" ]; then
   AUTH=(--auth-mode key --account-key "$ACCESS_KEY")
 else
   AUTH=(--auth-mode login)
+fi
+
+UPLOAD_EXTRA=()
+if [ -n "$CACHE_CONTROL" ]; then
+  UPLOAD_EXTRA=(--content-cache-control "$CACHE_CONTROL")
 fi
 
 if [ "$DEST_DIR" = "" ]; then
@@ -101,5 +111,6 @@ az storage blob upload-batch \
   "${AUTH[@]}" \
   --source "${SRC_DIR}" \
   --destination "${CONTAINER}" \
-  --destination-path "${DEST_DIR}"
+  --destination-path "${DEST_DIR}" \
+  "${UPLOAD_EXTRA[@]}"
 echo "done."

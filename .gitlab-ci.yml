@@ -6,7 +6,7 @@ deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli:azurelinux3.0
   script:
-    - ./scripts/az-storage-replace-dir.sh -n tkutchercomdevwa01 -k "$AZURE_STORAGE_ACCOUNT_KEY" -s src -d ""
+    - ./scripts/az-storage-replace-dir.sh -n tkutchercomdevwa01 -k "$AZURE_STORAGE_ACCOUNT_KEY" -s src -d "" -C "no-cache"
   only:
     - main
 
