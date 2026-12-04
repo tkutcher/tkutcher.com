@@ -3326,81 +3326,96 @@ p.todo-copy[data-todo] {
   gap: 1rem;
 }
 
+/* The square logo is the card's anchor: a full-height brand panel. */
 .company-card {
   --company-accent: var(--color-primary);
   --company-tile: var(--color-surface-strong);
+  --tile-size: clamp(9rem, 14vw, 12rem);
   position: relative;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.15rem;
+  min-height: var(--tile-size);
+  display: grid;
+  grid-template-columns: var(--tile-size) minmax(0, 1fr);
   overflow: hidden;
-  padding: clamp(1.25rem, 3vw, 1.8rem);
   border: 1px solid var(--color-line);
-  border-radius: 0.65rem;
-  background: var(--color-surface);
-  transition: border-color 160ms ease, transform 160ms ease;
-}
-
-.company-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--company-accent), transparent 70%);
-  opacity: 0.8;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(120% 90% at 0% 50%, color-mix(in srgb, var(--company-accent) 14%, transparent), transparent 60%),
+    var(--color-surface);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .company-card:hover,
 .company-card:focus-within {
-  border-color: var(--color-line-strong);
+  border-color: color-mix(in srgb, var(--company-accent) 55%, var(--color-line));
+  box-shadow: 0 1.25rem 3rem color-mix(in srgb, var(--company-accent) 18%, transparent);
   transform: translateY(-2px);
 }
 
 .company-card--dicorp { --company-accent: #74919e; --company-tile: #2c445f; }
 .company-card--di { --company-accent: #2f7eb7; --company-tile: #cfe3f1; }
 .company-card--anvilor { --company-accent: #6720f2; --company-tile: #6720f2; }
-.company-card--t4c { --company-accent: #00dc2b; --company-tile: #111111; }
-
-.company-card__brand {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  margin-top: 0.35rem;
-}
+.company-card--t4c { --company-accent: #1abdfb; --company-tile: #111111; }
 
 .company-card__tile {
-  width: 4.75rem;
-  height: 4.75rem;
-  flex: none;
+  position: relative;
+  width: 100%;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-line);
-  border-radius: 1.05rem;
+  align-self: stretch;
+  overflow: hidden;
   background: var(--company-tile);
-  box-shadow: 0 0.75rem 1.75rem color-mix(in srgb, var(--company-accent) 24%, transparent);
-  transition: box-shadow 160ms ease;
+}
+
+/* soft light falloff so each brand square reads as an object, not a fill */
+.company-card__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 30% 20%, rgba(255, 255, 255, 0.14), transparent 60%),
+    linear-gradient(to left, rgba(0, 0, 0, 0.18), transparent 35%);
+  pointer-events: none;
+}
+
+.company-card--t4c .company-card__tile {
+  background: radial-gradient(80% 80% at 50% 45%, #1d1f22, #0b0b0b);
+}
+
+.company-card__tile img {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--tile-size) * 0.56);
+  height: calc(var(--tile-size) * 0.56);
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.company-card--di .company-card__tile img {
+  width: calc(var(--tile-size) * 0.66);
+  height: calc(var(--tile-size) * 0.66);
+}
+
+.company-card:hover .company-card__tile img,
+.company-card:focus-within .company-card__tile img {
+  transform: scale(1.05);
 }
 
 a.company-card__tile:focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline-offset: -4px;
 }
 
-.company-card:hover .company-card__tile {
-  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--company-accent) 38%, transparent);
-}
-
-.company-card__tile img {
-  width: 62%;
-  height: 62%;
-  object-fit: contain;
+.company-card__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .company-card__name {
-  min-width: 0;
   line-height: 0;
 }
 
@@ -3408,32 +3423,68 @@ a.company-card__tile:focus-visible {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(100%, 13rem);
-  max-height: 1.45rem;
+  max-width: min(100%, 12rem);
+  max-height: 1.35rem;
 }
 
 .company-card--t4c .company-card__name img {
-  max-height: 2.1rem;
+  max-height: 2rem;
 }
 
-.company-card > p:not(.todo-copy) {
-  max-width: 34rem;
+.company-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--color-ink-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.company-card__meta span + span::before {
+  content: "/ ";
+  color: var(--company-accent);
+}
+
+.company-card__body > p:not(.todo-copy) {
   color: var(--color-ink-muted);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
-.company-card p.todo-copy[data-todo] {
+.company-card__body p.todo-copy[data-todo] {
   margin: 0;
 }
 
 .company-card__link {
   margin-top: auto;
+  padding-top: 0.25rem;
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  text-decoration-color: var(--color-line-strong);
+  text-decoration-color: color-mix(in srgb, var(--company-accent) 70%, transparent);
   text-underline-offset: 0.3rem;
+}
+
+@media (max-width: 62rem) {
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 30rem) {
+  .company-card {
+    grid-template-columns: 1fr;
+  }
+
+  .company-card {
+    --tile-size: 9rem;
+  }
+
+  .company-card__tile {
+    height: 10rem;
+  }
 }
 
 /* ---------- athletics ---------- */
@@ -3573,7 +3624,6 @@ a.company-card__tile:focus-visible {
     padding-left: 1.8rem;
   }
 
-  .company-grid,
   .athletics-part,
   .athletics-thumbs,
   .design-grid--showcase {
@@ -3583,12 +3633,15 @@ a.company-card__tile:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .company-card,
+  .company-card__tile img,
   .site-thumb {
     transition: none;
   }
 
   .company-card:hover,
   .company-card:focus-within,
+  .company-card:hover .company-card__tile img,
+  .company-card:focus-within .company-card__tile img,
   .site-thumb:hover,
   .site-thumb:focus-visible {
     transform: none;
