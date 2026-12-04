@@ -8,8 +8,9 @@
   const PAGES = [
     "",
     "coaching/",
-    "reading/",
     "sports/",
+    "design/",
+    "reading/",
     "work/jc-volleyball/",
     "work/tkutcher-v1/",
     "work/wedding/",

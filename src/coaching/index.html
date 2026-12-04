@@ -27,11 +27,22 @@
         <span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="../index.html#what-i-do">What I do</a>
-        <a href="./" aria-current="page">Coaching</a>
-        <a href="../sports/">Sports</a>
-        <a href="../index.html#design">Design</a>
-        <a href="../reading/">Reading</a>
+        <a href="../index.html" aria-label="Home"><span class="nav-slash">/</span></a>
+        <a href="../index.html#athletics" aria-current="true"><span class="nav-slash">/</span>athletics</a>
+        <a href="../design/"><span class="nav-slash">/</span>design</a>
+        <a href="../reading/"><span class="nav-slash">/</span>reading</a>
+        <div class="nav-more" data-nav-more>
+          <button class="nav-more__toggle" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-label="More sections"><span aria-hidden="true">⋯</span></button>
+          <div class="nav-more__menu" id="nav-more-menu">
+            <a href="../index.html" aria-label="Home"><span class="nav-slash">/</span></a>
+            <a href="../index.html#athletics"><span class="nav-slash">/</span>athletics</a>
+            <a class="nav-more__sub" href="../coaching/" aria-current="page"><span class="nav-slash">/</span>coaching</a>
+            <a class="nav-more__sub" href="../sports/"><span class="nav-slash">/</span>sports</a>
+            <a href="../design/"><span class="nav-slash">/</span>design</a>
+            <a href="../reading/"><span class="nav-slash">/</span>reading</a>
+            <a href="../index.html#elsewhere"><span class="nav-slash">/</span>links</a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -39,6 +50,7 @@
   <main class="case-main" id="main-content" tabindex="-1">
     <article>
       <header class="case-hero">
+        <p class="case-kicker">/athletics</p>
         <h1 class="case-title">Coaching</h1>
         <p class="todo-copy" data-todo>TK — coaching intro</p>
       </header>
@@ -47,6 +59,15 @@
         <p class="coaching-role__meta">John Carroll Volleyball · 2025 – present</p>
         <h2 id="jcvb-head-coach-title">Head Coach</h2>
         <p class="todo-copy" data-todo>TK — JCVB head coach writeup</p>
+        <a class="site-thumb site-thumb--inline" href="https://sites.anvilor.com/jcvb/" target="_blank" rel="noopener noreferrer">
+          <span class="site-thumb__media">
+            <img src="../assets/portfolio/jcvb/jcvb-og.png" alt="John Carroll Volleyball website" width="1200" height="630" loading="lazy" />
+          </span>
+          <span class="site-thumb__body">
+            <strong>John Carroll Volleyball</strong>
+            <small>sites.anvilor.com/jcvb ↗</small>
+          </span>
+        </a>
       </section>
 
       <section class="case-section coaching-role" id="jcvb-assistant" aria-labelledby="jcvb-assistant-title">
@@ -61,6 +82,8 @@
         <p class="todo-copy" data-todo>TK — JC baseball assistant writeup</p>
       </section>
     </article>
+
+    <aside class="next-project"><a href="../sports/"><span>Related</span><strong>/sports →</strong></a></aside>
   </main>
 
   <footer class="site-footer">

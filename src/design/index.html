@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design · Tim Kutcher</title>
+  <meta name="description" content="" data-todo />
+  <meta name="theme-color" content="#0c101b" />
+  <link rel="icon" href="../assets/tk-logo--black.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand-mark" href="../index.html" aria-label="Tim Kutcher — home">
+        <img src="../assets/tk-logo--black.png" alt="" width="44" height="44" />
+        <span>tkutcher</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="visually-hidden">Toggle navigation</span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="../index.html" aria-label="Home"><span class="nav-slash">/</span></a>
+        <a href="../index.html#athletics"><span class="nav-slash">/</span>athletics</a>
+        <a href="../design/" aria-current="page"><span class="nav-slash">/</span>design</a>
+        <a href="../reading/"><span class="nav-slash">/</span>reading</a>
+        <div class="nav-more" data-nav-more>
+          <button class="nav-more__toggle" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-label="More sections"><span aria-hidden="true">⋯</span></button>
+          <div class="nav-more__menu" id="nav-more-menu">
+            <a href="../index.html" aria-label="Home"><span class="nav-slash">/</span></a>
+            <a href="../index.html#athletics"><span class="nav-slash">/</span>athletics</a>
+            <a class="nav-more__sub" href="../coaching/"><span class="nav-slash">/</span>coaching</a>
+            <a class="nav-more__sub" href="../sports/"><span class="nav-slash">/</span>sports</a>
+            <a href="../design/" aria-current="page"><span class="nav-slash">/</span>design</a>
+            <a href="../reading/"><span class="nav-slash">/</span>reading</a>
+            <a href="../index.html#elsewhere"><span class="nav-slash">/</span>links</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="work-section portfolio-section portfolio-section--page" aria-labelledby="design-title">
+      <div class="collection-heading">
+        <p class="collection-heading__label">/design</p>
+        <div>
+          <h1 id="design-title">Some things I’ve designed.</h1>
+          <p>Mostly a place to show the work and remember some of the thought that went into it.</p>
+        </div>
+      </div>
+
+      <div class="project-grid design-grid design-grid--showcase">
+        <article class="project-card project-card--wedding">
+          <a class="project-card__media" href="../work/wedding/" aria-label="Read about the Camila and Tim wedding design">
+            <img src="../assets/portfolio/wedding/rsvp-insert.png" alt="Colorful bilingual Camila and Tim wedding RSVP insert design" />
+            <span class="project-card__open" aria-hidden="true">Read the notes ↗</span>
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>Print + web + experience</span><span>2025</span></div>
+            <h3><a href="../work/wedding/">Designing our wedding</a></h3>
+            <p>Invitations, a bilingual visual system, the wedding website, table pieces, and a few digital tools that connected everything.</p>
+            <a class="project-note-link" href="../work/wedding/">See the design and the thinking →</a>
+          </div>
+        </article>
+
+        <article class="project-card project-card--terminal">
+          <a class="project-card__media archive-thumbnail" href="../work/tkutcher-v1/" aria-label="Read about the original terminal-inspired tkutcher.com design">
+            <img src="../assets/portfolio/tkutcher-v1/v1-home.jpg" alt="Screenshot of the original terminal-inspired tkutcher.com homepage" />
+            <span class="project-card__open" aria-hidden="true">Read the notes ↗</span>
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>Web design + build</span><span>v1</span></div>
+            <h3><a href="../work/tkutcher-v1/">The original tkutcher.com</a></h3>
+            <p>Inspired by the terminal I used every day, with a startup sequence and small 200/404 status-code easter eggs.</p>
+            <a class="project-note-link" href="../work/tkutcher-v1/">A quick look back →</a>
+            <a class="project-note-link project-note-link--aside" href="https://v1-archive.tkutcher.com" target="_blank" rel="noopener noreferrer">Old site ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__bottom">
+      <span>© <span data-current-year>2026</span> Tim Kutcher</span>
+      <a href="../index.html">Back home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

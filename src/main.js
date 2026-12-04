@@ -27,6 +27,29 @@ if (navToggle && siteNav) {
   });
 }
 
+document.querySelectorAll("[data-nav-more]").forEach((more) => {
+  const toggle = more.querySelector(".nav-more__toggle");
+  if (!toggle) return;
+
+  const setOpen = (open) => {
+    more.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  toggle.addEventListener("click", () => setOpen(!more.classList.contains("is-open")));
+
+  document.addEventListener("click", (event) => {
+    if (!more.contains(event.target) || event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && more.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+});
+
 document.querySelectorAll("[data-current-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
