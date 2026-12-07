@@ -4255,3 +4255,10 @@ a.company-card__media:focus-visible {
   letter-spacing: -0.01em;
   text-transform: none;
 }
+
+/* On phones the full list lives in the menu; keep the top-row home link hidden. */
+@media (max-width: 48rem) {
+  .site-nav > a[aria-label="Home"] {
+    display: none;
+  }
+}
