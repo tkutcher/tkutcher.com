@@ -597,9 +597,7 @@ main:focus {
   margin: 3rem 0 5rem max(32%, 10rem);
 }
 
-.social-links > a,
-.more-links summary,
-.more-links div a {
+.social-links > a {
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
@@ -611,47 +609,10 @@ main:focus {
 }
 
 .social-links > a:hover,
-.social-links > a:focus-visible,
-.more-links summary:hover,
-.more-links summary:focus-visible,
-.more-links div a:hover,
-.more-links div a:focus-visible {
+.social-links > a:focus-visible {
   border-color: var(--color-line-strong);
   background: rgba(152, 137, 255, 0.08);
   color: var(--color-ink);
-}
-
-.more-links {
-  position: relative;
-}
-
-.more-links summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-.more-links summary::-webkit-details-marker {
-  display: none;
-}
-
-.more-links div {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.6rem);
-  z-index: 5;
-  width: 11rem;
-  display: grid;
-  gap: 0.4rem;
-  padding: 0.55rem;
-  border: 1px solid var(--color-line);
-  border-radius: 0.6rem;
-  background: #111625;
-  box-shadow: var(--shadow-soft);
-}
-
-.more-links div a {
-  border: 0;
-  border-radius: 0.3rem;
 }
 
 .site-footer__bottom {
@@ -836,19 +797,6 @@ main:focus {
   color: var(--color-ink-subtle);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-}
-
-.social-links--featured .more-links {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: 0.35rem;
-}
-
-/* The button sits at the start of the row, so the menu opens from there. */
-.social-links--featured .more-links div {
-  right: auto;
-  left: 0;
-  max-width: calc(100vw - 2rem);
 }
 
 /* Icon-led homepage and work collections. */
