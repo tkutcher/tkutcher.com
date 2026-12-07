@@ -10,7 +10,9 @@ Source code for https://tkutcher.com
 The public reading list is generated from allowlisted Obsidian frontmatter. The
 importer includes only notes tagged `reading_list` with
 `publish_to_tkutcher_com: true` that are marked `read` or
-`currently_reading`. Note bodies, source paths, and private notes are not
+`currently_reading`. The list is ordered currently reading first, then by the
+note's `read_order` (a number: 1 for the first book read, higher for more
+recent), most recent first. Note bodies, source paths, and private notes are not
 included in the generated data.
 
 Run the importer by passing the vault's sources directory:

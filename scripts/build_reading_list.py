@@ -237,6 +237,14 @@ def parse_frontmatter(lines: list[str]) -> dict[str, Any]:
     return properties
 
 
+def parse_read_order(value: Any) -> int | None:
+    """read_order frontmatter: 1 = first book read; higher = more recent."""
+    try:
+        return int(str(value).strip())
+    except ValueError:
+        return None
+
+
 def is_truthy(value: Any) -> bool:
     if value is True:
         return True
@@ -610,6 +618,7 @@ def build_reading_list(options: argparse.Namespace) -> None:
     cover_overrides = load_cover_overrides(options.cover_overrides)
     book_overrides = load_book_overrides(options.book_overrides)
     books: list[dict[str, Any]] = []
+    read_orders: dict[str, int | None] = {}
     updated_frontmatter_count = 0
 
     for file_path in find_markdown_files(options.vault):
@@ -651,6 +660,7 @@ def build_reading_list(options: argparse.Namespace) -> None:
             ),
             "openLibraryUrl": "",
         }
+        read_orders[slug] = parse_read_order(properties.get("read_order"))
 
         if not book["coverUrl"] and not options.refresh_covers:
             book["coverUrl"] = cached_book.get("coverUrl", "")
@@ -685,9 +695,13 @@ def build_reading_list(options: argparse.Namespace) -> None:
             "Refusing to overwrite the output."
         )
 
+    # Currently reading first, then most recently read (highest read_order);
+    # notes without read_order follow, by title.
     books.sort(
         key=lambda book: (
             0 if book["status"] == "currently-reading" else 1,
+            read_orders[book["slug"]] is None,
+            -(read_orders[book["slug"]] or 0),
             book["title"].casefold(),
         )
     )

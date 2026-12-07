@@ -6,55 +6,15 @@
       "title": "The Yoga Sutras of Patanjali",
       "author": "Sri Swami Satchidananda",
       "status": "currently-reading",
-      "coverUrl": "",
+      "coverUrl": "../assets/reading/covers/the-yoga-sutras-of-patanjali-sri-swami-satchidananda.webp",
       "openLibraryUrl": ""
     },
     {
-      "slug": "amp-it-up-frank-slootman",
-      "title": "Amp It Up",
-      "author": "Frank Slootman",
-      "status": "read",
-      "coverUrl": "../assets/reading/covers/amp-it-up-frank-slootman.webp",
-      "openLibraryUrl": ""
-    },
-    {
-      "slug": "atomic-habits-james-clear",
-      "title": "Atomic Habits",
-      "author": "James Clear",
-      "status": "read",
-      "coverUrl": "../assets/reading/covers/atomic-habits-james-clear.webp",
-      "openLibraryUrl": ""
-    },
-    {
-      "slug": "essentialism-george-mckeown",
-      "title": "Essentialism",
-      "author": "George McKeown",
-      "status": "read",
-      "coverUrl": "../assets/reading/covers/essentialism-george-mckeown.webp",
-      "openLibraryUrl": ""
-    },
-    {
-      "slug": "extreme-ownership-jocko-willink",
-      "title": "Extreme Ownership",
-      "author": "Jocko Willink",
-      "status": "read",
-      "coverUrl": "../assets/reading/covers/extreme-ownership-jocko-willink.webp",
-      "openLibraryUrl": ""
-    },
-    {
-      "slug": "getting-things-done-david-allen",
-      "title": "Getting Things Done",
-      "author": "David Allen",
-      "status": "read",
-      "coverUrl": "../assets/reading/covers/getting-things-done-david-allen.webp",
-      "openLibraryUrl": ""
-    },
-    {
-      "slug": "golf-is-not-a-game-of-perfect",
-      "title": "Golf Is Not A Game of Perfect",
-      "author": "",
-      "status": "read",
-      "coverUrl": "../assets/reading/covers/golf-is-not-a-game-of-perfect.webp",
+      "slug": "poems-and-prayers-matthew-mcconaughey",
+      "title": "Poems & Prayers",
+      "author": "Matthew McConaughey",
+      "status": "currently-reading",
+      "coverUrl": "../assets/reading/covers/poems-and-prayers-matthew-mcconaughey.webp",
       "openLibraryUrl": ""
     },
     {
@@ -66,11 +26,27 @@
       "openLibraryUrl": ""
     },
     {
+      "slug": "dopamine-nation-anna-lembke",
+      "title": "Dopamine Nation",
+      "author": "Anna Lembke",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/dopamine-nation-anna-lembke.webp",
+      "openLibraryUrl": ""
+    },
+    {
       "slug": "inner-excellence-jim-murphy",
       "title": "Inner Excellence",
       "author": "Jim Murphy",
       "status": "read",
       "coverUrl": "../assets/reading/covers/inner-excellence-jim-murphy.webp",
+      "openLibraryUrl": ""
+    },
+    {
+      "slug": "essentialism-george-mckeown",
+      "title": "Essentialism",
+      "author": "George McKeown",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/essentialism-george-mckeown.webp",
       "openLibraryUrl": ""
     },
     {
@@ -82,11 +58,27 @@
       "openLibraryUrl": ""
     },
     {
-      "slug": "outliers-malcolm-gladwell",
-      "title": "Outliers",
-      "author": "Malcolm Gladwell",
+      "slug": "getting-things-done-david-allen",
+      "title": "Getting Things Done",
+      "author": "David Allen",
       "status": "read",
-      "coverUrl": "../assets/reading/covers/outliers-malcolm-gladwell.webp",
+      "coverUrl": "../assets/reading/covers/getting-things-done-david-allen.webp",
+      "openLibraryUrl": ""
+    },
+    {
+      "slug": "amp-it-up-frank-slootman",
+      "title": "Amp It Up",
+      "author": "Frank Slootman",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/amp-it-up-frank-slootman.webp",
+      "openLibraryUrl": ""
+    },
+    {
+      "slug": "wedding-toasts-i-d-never-give-ada-calhoun",
+      "title": "Wedding Toasts I'd Never Give",
+      "author": "Ada Calhoun",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/wedding-toasts-i-d-never-give-ada-calhoun.webp",
       "openLibraryUrl": ""
     },
     {
@@ -98,6 +90,30 @@
       "openLibraryUrl": ""
     },
     {
+      "slug": "atomic-habits-james-clear",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/atomic-habits-james-clear.webp",
+      "openLibraryUrl": ""
+    },
+    {
+      "slug": "golf-is-not-a-game-of-perfect",
+      "title": "Golf Is Not A Game of Perfect",
+      "author": "",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/golf-is-not-a-game-of-perfect.webp",
+      "openLibraryUrl": ""
+    },
+    {
+      "slug": "extreme-ownership-jocko-willink",
+      "title": "Extreme Ownership",
+      "author": "Jocko Willink",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/extreme-ownership-jocko-willink.webp",
+      "openLibraryUrl": ""
+    },
+    {
       "slug": "start-with-why-simon-sinek",
       "title": "Start With Why",
       "author": "Simon Sinek",
@@ -106,11 +122,11 @@
       "openLibraryUrl": ""
     },
     {
-      "slug": "wedding-toasts-i-d-never-give-ada-calhoun",
-      "title": "Wedding Toasts I'd Never Give",
-      "author": "Ada Calhoun",
+      "slug": "outliers-malcolm-gladwell",
+      "title": "Outliers",
+      "author": "Malcolm Gladwell",
       "status": "read",
-      "coverUrl": "../assets/reading/covers/wedding-toasts-i-d-never-give-ada-calhoun.webp",
+      "coverUrl": "../assets/reading/covers/outliers-malcolm-gladwell.webp",
       "openLibraryUrl": ""
     }
   ]
