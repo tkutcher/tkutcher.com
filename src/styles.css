@@ -844,6 +844,13 @@ main:focus {
   margin-top: 0.35rem;
 }
 
+/* The button sits at the start of the row, so the menu opens from there. */
+.social-links--featured .more-links div {
+  right: auto;
+  left: 0;
+  max-width: calc(100vw - 2rem);
+}
+
 /* Icon-led homepage and work collections. */
 
 .icon-hero {
