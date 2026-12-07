@@ -4262,3 +4262,9 @@ a.company-card__media:focus-visible {
     display: none;
   }
 }
+
+/* DI's wordmark text is about half the logo's height; give it room to match the others */
+.company-card__name--di img {
+  max-width: min(100%, 11rem);
+  max-height: 1.6rem;
+}
