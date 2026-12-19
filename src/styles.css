@@ -3816,9 +3816,9 @@ a.company-card__media:focus-visible {
 
 .art-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2rem);
-  max-width: 54rem;
+  max-width: 64rem;
   margin-left: auto;
 }
 
@@ -3844,6 +3844,7 @@ a.company-card__media:focus-visible {
 .art-piece:nth-child(1) { --tilt: -1.2deg; }
 .art-piece:nth-child(2) { --tilt: 0.8deg; }
 .art-piece:nth-child(3) { --tilt: -0.6deg; }
+.art-piece:nth-child(4) { --tilt: 1deg; }
 
 .art-piece__frame:hover,
 .art-piece__frame:focus-visible {
@@ -3882,6 +3883,7 @@ a.company-card__media:focus-visible {
 
 @media (max-width: 48rem) {
   .art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
   }
 
