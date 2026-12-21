@@ -58,6 +58,14 @@
       "openLibraryUrl": ""
     },
     {
+      "slug": "the-subtle-art-of-not-giving-a-f-ck-mark-manson",
+      "title": "The Subtle Art of Not Giving a F*ck",
+      "author": "Mark Manson",
+      "status": "read",
+      "coverUrl": "../assets/reading/covers/the-subtle-art-of-not-giving-a-f-ck-mark-manson.webp",
+      "openLibraryUrl": "https://openlibrary.org/works/OL17590212W"
+    },
+    {
       "slug": "getting-things-done-david-allen",
       "title": "Getting Things Done",
       "author": "David Allen",
@@ -130,12 +138,12 @@
       "openLibraryUrl": ""
     },
     {
-      "slug": "the-subtle-art-of-not-giving-a-f-ck-mark-manson",
-      "title": "The Subtle Art of Not Giving a F*ck",
-      "author": "Mark Manson",
+      "slug": "spark-john-j-ratey",
+      "title": "Spark",
+      "author": "John J. Ratey",
       "status": "read",
-      "coverUrl": "../assets/reading/covers/the-subtle-art-of-not-giving-a-f-ck-mark-manson.webp",
-      "openLibraryUrl": "https://openlibrary.org/works/OL17590212W"
+      "coverUrl": "../assets/reading/covers/spark-john-j-ratey.webp",
+      "openLibraryUrl": ""
     }
   ]
 }
